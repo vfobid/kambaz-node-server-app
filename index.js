@@ -10,6 +10,10 @@ import CourseRoutes from "./Kambaz/courses/routes.js";
 import ModulesRoutes from "./Kambaz/modules/routes.js";
 import AssignmentsRoutes from "./Kambaz/assignments/routes.js";
 import EnrollmentsRoutes from "./Kambaz/enrollments/routes.js";
+import mongoose from "mongoose";
+
+const CONNECTION_STRING =  process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz"
+mongoose.connect(CONNECTION_STRING);
 
 const app = express();
 app.use(
