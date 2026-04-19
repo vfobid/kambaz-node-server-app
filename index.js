@@ -10,9 +10,11 @@ import CourseRoutes from "./Kambaz/courses/routes.js";
 import ModulesRoutes from "./Kambaz/modules/routes.js";
 import AssignmentsRoutes from "./Kambaz/assignments/routes.js";
 import EnrollmentsRoutes from "./Kambaz/enrollments/routes.js";
+import QuizzesRoutes from "./Kambaz/quizzes/routes.js";
+import AttemptsRoutes from "./Kambaz/attempts/routes.js";
 import mongoose from "mongoose";
 
-const CONNECTION_STRING =  process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz"
+const CONNECTION_STRING = process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
 mongoose.connect(CONNECTION_STRING);
 
 const app = express();
@@ -42,6 +44,8 @@ CourseRoutes(app, db);
 ModulesRoutes(app, db);
 AssignmentsRoutes(app, db);
 EnrollmentsRoutes(app, db);
+QuizzesRoutes(app);
+AttemptsRoutes(app);
 Lab5(app);
 Hello(app);
 app.listen(process.env.PORT || 4000);
